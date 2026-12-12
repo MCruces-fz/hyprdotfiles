@@ -3,9 +3,11 @@
    Coordinated with waybar/style.css and themes/gruvbox.css
    ========================================================================== */
 
-@import "/home/mcruces/.config/waybar/themes/gruvbox.css";
+@import "/home/mcruces/.config/colors/gruvbox-dark.css";
+
+
 /* Opaque bg for critical popup (75% @black + 25% @critical) */
-@define-color critical-bg mix(@black, @critical, 0.25);
+@define-color critical-bg mix(@bg, @critical, 0.25);
 
 /* ==========================================================================
    Base
@@ -19,7 +21,7 @@
     text-shadow: none;
     font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free", "Font Awesome 6 Brands";
     font-size: 13px;
-    color: @main-fg;
+    color: @fg;
 }
 
 button label,
@@ -28,15 +30,15 @@ button image {
 }
 
 .control-center {
-    background-color: @main-bg;
-    border: 1px solid @scndry-bg;
+    background-color: @bg;
+    border: 1px solid @surface;
     border-radius: 8px;
     padding: 8px;
 }
 
 tooltip {
-    background-color: @black;
-    border: 1px solid @scndry-bg;
+    background-color: @bg;
+    border: 1px solid @surface;
     padding: 5px;
 }
 
@@ -72,7 +74,7 @@ tooltip {
 }
 
 .notification-default-action:hover {
-	background-color: alpha(@main-fg, 0.07);
+	background-color: alpha(@fg, 0.07);
 }
 
 .summary { font-weight: bold; }
@@ -81,25 +83,25 @@ tooltip {
 
 /* ---- Popups (esquina de la pantalla): OPACOS ---- */
 .floating-notifications .notification {
-    background-color: @black;
-    border: 1px solid @scndry-bg;
+    background-color: @bg;
+    border: 1px solid @surface;
 }
 
-.floating-notifications .summary { color: @main-fg; }
+.floating-notifications .summary { color: @fg; }
 .floating-notifications .body,
-.floating-notifications .time    { color: @gray; }
+.floating-notifications .time    { color: @fg-muted; }
 
 /* low: apagada, gris */
 .floating-notifications .notification.low {
-	box-shadow: inset 3px 0 0 @brgray;
+	box-shadow: inset 3px 0 0 @fg-subtle;
 }
 .floating-notifications .notification.low .summary {
-    color: @gray;
+    color: @fg-muted;
 }
 
 /* normal: acento púrpura (el mismo de tu switch y tus sliders) */
 .floating-notifications .notification.normal {
-	box-shadow: inset 3px 0 0 @brpurple;
+	box-shadow: inset 3px 0 0 @accent;
 }
 
 /* critical: fondo rojizo oscuro, borde rojo, todo el texto claro */
@@ -112,12 +114,12 @@ tooltip {
 .floating-notifications .notification.critical .body,
 .floating-notifications .notification.critical .time,
 .floating-notifications .notification.critical .close-button {
-    color: @main-fg;
+    color: @fg;
 }
 
 .floating-notifications .notification.critical .notification-action > button {
-    background-color: @main-fg;
-	color: @black;
+    background-color: @fg;
+	color: @bg;
 }
 
 .floating-notifications .notification.critical .notification-action > button:hover {
@@ -128,16 +130,16 @@ tooltip {
 
 /* ---- Control center: MÁS TRANSPARENTES ---- */
 .control-center .notification {
-    background-color: alpha(@scndry-bg, 0.5);
-    border: 1px solid @scndry-bg;
+    background-color: alpha(@surface, 0.5);
+    border: 1px solid @surface;
 }
 
-.control-center .summary { color: @main-fg; }
+.control-center .summary { color: @fg; }
 .control-center .body,
-.control-center .time    { color: alpha(@main-fg, 0.8); }
+.control-center .time    { color: alpha(@fg, 0.8); }
 
-.control-center .notification.low      { border-left: 3px solid @brgray; }
-.control-center .notification.normal   { border-left: 3px solid @brpurple; }
+.control-center .notification.low      { border-left: 3px solid @fg-subtle; }
+.control-center .notification.normal   { border-left: 3px solid @accent; }
 .control-center .notification.critical {
     background-color: alpha(@critical, 0.25);
     border: 1px solid @critical;
@@ -148,20 +150,20 @@ tooltip {
 /* Close button */
 .close-button {
     background-color: transparent;
-    color: @gray;
+    color: @fg-muted;
     padding: 3px;
 	border-radius: 3px;
 }
 
 .close-button:hover {
     background-color: @critical;
-    color: @main-fg;
+    color: @fg;
 }
 
 /* Groups */
 .notification-group-header,
 .notification-group-icon {
-    color: @gray;
+    color: @fg-muted;
     font-size: 12px;
 }
 
@@ -176,8 +178,8 @@ tooltip {
 .widget-buttons-grid > flowbox > flowboxchild > button,
 .widget-volume > box > button,
 .widget-title > button {
-    background-color: @unfocused;
-    color: @main-fg;
+    background-color: @surface;
+    color: @fg;
 }
 
 .notification-action > button:hover,
@@ -206,12 +208,12 @@ tooltip {
 
 .notification-group-collapse-button:hover {
     background-color: @focused;
-    color: @black;
+    color: @bg;
 }
 
 .notification-group-close-all-button:hover {
     background-color: @critical;
-    color: @main-fg;
+    color: @fg;
 }
 
 
@@ -236,7 +238,7 @@ tooltip {
 
 .widget-title > button:hover {
     background-color: @critical;
-    color: @main-fg;
+    color: @fg;
 }
 
 /* Do Not Disturb */
@@ -249,25 +251,25 @@ tooltip {
 }
 
 .widget-dnd > switch {
-    background-color: @unfocused;
-    border: 1px solid @scndry-bg;
+    background-color: @surface;
+    border: 1px solid @surface;
     border-radius: 12px;
     padding: 3px;
 }
 
 .widget-dnd > switch:checked {
-    background-color: @brpurple;
+    background-color: @accent;
 }
 
 .widget-dnd > switch slider {
-    background-color: @main-fg;
+    background-color: @fg;
     border-radius: 10px;
     min-width: 18px;
     min-height: 18px;
 }
 
 .widget-dnd > switch:checked slider {
-    background-color: @black;
+    background-color: @bg;
 }
 
 /* Quick settings buttons grid */
@@ -276,7 +278,7 @@ tooltip {
 }
 
 .widget-buttons-grid > flowbox > flowboxchild > button {
-    border: 1px solid @unfocused;
+    border: 1px solid @surface;
     min-width: 60px;
     min-height: 30px;
     padding: 7px;
@@ -286,7 +288,7 @@ tooltip {
 
 .widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked {
     background-color: @focused;
-    color: @black;
+    color: @bg;
     border-color: @focused;
 }
 
@@ -300,8 +302,8 @@ tooltip {
 }
 
 .widget-mpris-player {
-    background-color: alpha(@scndry-bg, 0.5);
-    border: 1px solid @scndry-bg;
+    background-color: alpha(@surface, 0.5);
+    border: 1px solid @surface;
     border-radius: 7px;
     margin: 5px 0;
 }
@@ -311,23 +313,23 @@ tooltip {
 }
 
 .widget-mpris-album-art {
-    border: 1px solid @unfocused;
+    border: 1px solid @surface;
 }
 
 .widget-mpris-title {
-    color: @brpurple;
+    color: @accent;
     font-size: 14px;
     font-weight: bold;
 }
 
 .widget-mpris-subtitle {
-    color: @gray;
+    color: @fg-muted;
     font-size: 12px;
 }
 
 .widget-mpris-player > box > button {
     background-color: transparent;
-    color: @main-fg;
+    color: @fg;
     padding: 5px;
 }
 
@@ -338,8 +340,8 @@ tooltip {
 
 /* Botones laterales para cambiar de reproductor */
 .widget-mpris > box > button {
-    background-color: @unfocused;
-    color: @main-fg;
+    background-color: @surface;
+    color: @fg;
     border-radius: 5px;
     margin: 70px 4px;
     padding: 0 0px;
@@ -364,12 +366,12 @@ tooltip {
 }
 
 .widget-volume > box > button:active {
-    background-color: @brpurple;
-    color: @black;
+    background-color: @accent;
+    color: @bg;
 }
 
 .per-app-volume {
-    background-color: alpha(@scndry-bg, 0.25);
+    background-color: alpha(@surface, 0.25);
 	border-radius: 8px;
     padding: 5px 8px;
     margin: 4px 8px 8px;
@@ -382,7 +384,7 @@ tooltip {
 }
 
 .widget-inhibitors > label {
-    color: @gray;
+    color: @fg-muted;
 }
 
 
@@ -395,18 +397,18 @@ scrollbar {
 }
 
 scrollbar slider {
-    background-color: @gray;
+    background-color: @fg-muted;
     min-width: 5px;
     min-height: 5px;
 }
 
 scrollbar slider:hover,
 scale slider:hover {
-    background-color: @brpurple;
+    background-color: @accent;
 }
 
 trough {
-    background-color: @unfocused;
+    background-color: @surface;
 }
 
 scale trough {
@@ -418,12 +420,12 @@ scale trough {
 
 scale trough highlight {
     border-radius: 5px;
-    background-color: @brpurple;
+    background-color: @accent;
 }
 
 
 scale slider {
-    background-color: @main-fg;
+    background-color: @fg;
     border-radius: 50%;
     min-width: 12px;
     min-height: 12px;

@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+"""Muestra/oculta la ventana de Proton VPN pulsando 'Show/Hide' de su menú de bandeja vía D-Bus."""
+import sys
+import dbus
+
+bus = dbus.SessionBus()
+try:
+    name = next(n for n in bus.list_names()
+                if str(n).startswith("org.kde.StatusNotifierItem-proton.vpn.app.gtk-"))
+except StopIteration:
+    sys.exit("protonvpn-app no está en ejecución")
+
+menu = dbus.Interface(bus.get_object(name, "/MenuBar"), "com.canonical.dbusmenu")
+_, (_, _, children) = menu.GetLayout(0, -1, [])
+for cid, props, _ in children:
+    if str(props.get("label")) in ("Show", "Hide"):
+        menu.Event(cid, "clicked", dbus.String("", variant_level=1), dbus.UInt32(0))
+        break

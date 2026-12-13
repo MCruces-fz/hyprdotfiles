@@ -16,6 +16,8 @@
 
 # Bash
 !.bashrc
+!.bash_profile
+!.profile
 !.fooshrc
 
 # Configs
